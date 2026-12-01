@@ -34,7 +34,7 @@
 
   /* HERO (magazine cover) — 사진이 화면 전체에 은은하게 */
   .cover{position:relative;min-height:100vh;padding:28px 0 60px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg?v=20261201-7") center 40%/cover no-repeat}
+  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg?v=20261201-8") center 40%/cover no-repeat}
   .cover::after{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(90deg,rgba(244,242,238,.93) 0%,rgba(244,242,238,.82) 45%,rgba(244,242,238,.55) 100%)}
   .cover .wrap{width:100%;flex:1;display:flex;flex-direction:column}
@@ -182,6 +182,9 @@
   .g-split img{border-radius:8px;box-shadow:0 16px 34px -18px rgba(40,30,20,.4),0 0 0 1px rgba(0,0,0,.04)}
   .g-split .wide{display:grid;gap:22px}
   .gallery .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .g-yt{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px;align-items:center}
+  .g-yt.one{grid-template-columns:1fr}
+  .g-yt figure.vert .phone{max-width:300px}
   .close{position:fixed;top:18px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;z-index:101;box-shadow:0 4px 16px rgba(0,0,0,.2)}
   .close:focus-visible{outline:3px solid var(--blue)}
 
@@ -206,7 +209,7 @@
     .point{font-size:17px;padding:18px 20px}
     .gallery{padding:12px 20px 40px}
     .gallery .vids,.g-compare{grid-template-columns:1fr 1fr}
-    .g-browsers{grid-template-columns:1fr}
+    .g-browsers,.g-yt{grid-template-columns:1fr}
     .g-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
     .g-detail,.g-split{grid-template-columns:1fr}
     .g-detail .phone{width:min(320px,100%)}
@@ -424,20 +427,23 @@ const works = [
      {cards:[{img:"images/work/sns-funeral-1.jpg"},{img:"images/work/sns-funeral-2.jpg"},{img:"images/work/sns-funeral-3.jpg"},{img:"images/work/sns-funeral-4.jpg"}], cols:4}
    ]},
 
-  {cat:"Motion & Video", year:"2026", title:"블록 완구 브랜드 메타 광고 시리즈",
+  {cat:"Motion & Video", year:"2026", title:"AI 광고 영상 · 브랜드 행사 영상",
    thumb:"images/work/thumb-video.jpg",
-   summary:"실제 제품 사진에 AI 연출을 더해, 매달 새로운 세계관의 세로형 광고 영상을 만들었습니다.",
-   chips:["광고 기획","콘티","AI 영상 생성","편집"],
+   summary:"실제 제품 사진에 AI 연출을 더한 세로형 광고부터, 구장 스폰서데이 현장 영상까지 기획·촬영·편집했습니다.",
+   chips:["광고 기획","AI 영상 생성","현장 촬영","편집"],
    lead:"국내 블록 완구 브랜드의 인스타그램·페이스북 광고 영상을 기획하고 제작했습니다.",
-   overview:[["Client","블록 완구 브랜드"],["Period","2026"],["Role","기획안 · 콘티 · AI 영상 생성 · 편집"],["Tool","Higgsfield · Kling · Seedance · Premiere Pro · After Effects"]],
+   overview:[["Client","완구 브랜드 · 식품 브랜드"],["Period","2026"],["Role","기획 · 콘티 · 촬영 · AI 영상 생성 · 편집"],["Tool","Higgsfield · Kling · Seedance · Premiere Pro · After Effects"]],
    point:"촬영 없이도 제품은 진짜처럼 — 실제 제품 컷에 AI 연출을 더했어요.",
-   stats:[{n:"3편",l:"서로 다른 제품 라인"},{n:"3안",l:"기획 방향 제안 후 확정"},{n:"9:16",l:"메타 세로형 광고"}],
+   stats:[{n:"3편",l:"AI 광고 (서로 다른 제품 라인)"},{n:"3종",l:"스폰서데이 영상 (본편 · 쇼츠 · 60초)"},{n:"9:16",l:"메타 세로형 광고"}],
    steps:["기획 방향 3안","세부 콘티","AI 이미지 · 영상 생성","편집 · 사운드"],
    story:{
      challenge:"실사 촬영 예산 없이도 제품 라인마다 다른 분위기의 광고를 매달 만들어야 했고, 실제 제품과 다르게 보이면 안 됐습니다.",
      approach:["매달 기획 방향 3안을 제안하고 확정안으로 세부 콘티 작성","실제 제품 촬영 이미지를 기준으로 AI 이미지·영상 생성","‘국내 블록 브랜드’라는 강점을 살려 궁궐 등 한국적인 장면 연출","AI 연출이 포함됐다는 안내 문구를 영상에 표기"],
      outcome:"전통 · 밀리터리 · 유아 라인까지 서로 다른 세계관의 광고를 매달 집행용으로 납품했습니다."},
-   gallery:[{p:"9:16 세로형 광고 영상 — 눌러서 재생"},{videos:[{src:"videos/ai-brand-ad.mp4",poster:"images/ai-brand-ad.jpg",cap:"전통 라인"},{src:"videos/video-13-oxford-meta-ad2.mp4",poster:"images/video-13-oxford-meta-ad2.jpg",cap:"밀리터리 라인"},{src:"videos/ai-bebe-ad.mp4",poster:"images/ai-bebe-ad.jpg",cap:"유아 라인"}]},
+   gallery:[{h:"완구 브랜드 · AI 메타 광고", p:"9:16 세로형 광고 영상 — 눌러서 재생"},{videos:[{src:"videos/ai-brand-ad.mp4",poster:"images/ai-brand-ad.jpg",cap:"전통 라인"},{src:"videos/video-13-oxford-meta-ad2.mp4",poster:"images/video-13-oxford-meta-ad2.jpg",cap:"밀리터리 라인"},{src:"videos/ai-bebe-ad.mp4",poster:"images/ai-bebe-ad.jpg",cap:"유아 라인"}]},
+     {h:"식품 브랜드 · 스폰서데이 영상", p:"프로야구 구장 스폰서데이 현장을 직접 촬영 · 편집 — 본편과 쇼츠, 60초 하이라이트"},
+     {yt:[{id:"hfm87oDrhuc",cap:"현장 스케치 본편 (3:36)"},{id:"_rcuIKpbj1k",cap:"쇼츠",vertical:true}]},
+     {lvideo:{src:"videos/video-11-busanmilk-60s.mp4",poster:"images/video-11-busanmilk-60s.jpg",cap:"60초 하이라이트"}},
      {h:"모션그래픽 습작", p:"브랜드를 정해 기획부터 모션까지 혼자 만든 개인 작업"},
      {wvideos:[{src:"videos/video-08-ohouse-ad.mp4",poster:"images/video-08-ohouse-ad.jpg",cap:"인테리어 앱 UI 모션 광고 (오늘의집 습작)"},{src:"videos/video-03-musinsa-slideshow.mp4",poster:"images/video-03-musinsa-slideshow.jpg",cap:"패션 룩북 슬라이드 영상 (무신사 습작)"}]}]},
 
@@ -458,7 +464,7 @@ const works = [
 ];
 
 /* ============================================================ */
-const V="20261201-7";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const V="20261201-8";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
 const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
@@ -498,6 +504,8 @@ function openCase(i){
     if(x.cards) return `<div class="g-cards" style="--cols:${x.cols||3}">${x.cards.map(c=>`<figure>${I(c.img,c.cap||"")}${cap(c.cap)}</figure>`).join("")}</div>${x.cap?`<p class="g-note center">${x.cap}</p>`:""}`;
     if(x.detail) return `<div class="g-detail"><figure><div class="phone"><div class="screen">${I(x.detail.img,"상세페이지 전체")}</div></div>${cap(x.detail.cap)}</figure><div class="photos">${x.detail.photos.map(p=>I(p)).join("")}</div></div>`;
     if(x.split) return `<div class="g-split"><figure class="tall">${I(x.split.tall.img,x.split.tall.cap)}${cap(x.split.tall.cap)}</figure><div class="wide">${x.split.wide.map(b=>`<figure>${I(b.img,b.cap)}${cap(b.cap)}</figure>`).join("")}</div></div>`;
+    if(x.yt) return `<div class="g-yt">${x.yt.map(y=>`<figure class="${y.vertical?"vert":""}"><div class="${y.vertical?"phone vid":"browser"}">${y.vertical?"":`<div class="bar"><i></i><i></i><i></i></div>`}<iframe src="https://www.youtube-nocookie.com/embed/${y.id}" title="${y.cap}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:block;width:100%;aspect-ratio:${y.vertical?"9/16":"16/9"};border:0;border-radius:${y.vertical?"26px":"0"}"></iframe></div>${cap(y.cap)}</figure>`).join("")}</div>`;
+    if(x.lvideo) return `<div class="g-yt one"><figure class="vert"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><video src="${x.lvideo.src}" poster="${v(x.lvideo.poster)}" controls playsinline preload="none" style="display:block;width:100%;background:#000"></video></div>${cap(x.lvideo.cap)}</figure></div>`;
     if(x.wvideos) return `<div class="g-browsers">${x.wvideos.map(vd=>`<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div><video src="${vd.src}" poster="${v(vd.poster)}" controls playsinline preload="none" style="display:block;width:100%;background:#000"></video></div>${cap(vd.cap)}</figure>`).join("")}</div>`;
     if(x.videos) return `<div class="vids">${x.videos.map(vd=>`<figure><div class="phone vid"><video src="${vd.src}" poster="${v(vd.poster)}" controls playsinline preload="none"></video></div>${cap(vd.cap)}</figure>`).join("")}</div>`;
     return `<figure>${I(x.img,x.cap)}${cap(x.cap)}</figure>`;
