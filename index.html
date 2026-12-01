@@ -34,7 +34,7 @@
 
   /* HERO (magazine cover) — 사진이 화면 전체에 은은하게 */
   .cover{position:relative;min-height:100vh;padding:28px 0 60px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg?v=20261201-4") center 40%/cover no-repeat}
+  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg?v=20261201-6") center 40%/cover no-repeat}
   .cover::after{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(90deg,rgba(244,242,238,.93) 0%,rgba(244,242,238,.82) 45%,rgba(244,242,238,.55) 100%)}
   .cover .wrap{width:100%;flex:1;display:flex;flex-direction:column}
@@ -99,11 +99,17 @@
   .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 
   /* CONTACT */
+  /* CONTACT + FOOTER — 차분한 다크 영역 */
+  .site-foot{background:#1F1E1C;color:#EDEAE4}
+  .site-foot section{padding:84px 0 64px}
   .contact{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-  .contact h2{font-size:clamp(34px,5vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.08}
-  .contact h2 em{font-style:normal;color:var(--pink)}
+  .contact .label{color:#E99AB5}
+  .contact h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.03em;line-height:1.35;color:#F4F2EE}
+  .contact h2 em{font-style:normal;color:#BDB7AE;font-weight:500}
+  .site-foot .btn{border-color:rgba(255,255,255,.35);color:#F4F2EE;background:transparent}
+  .site-foot .btn:hover{background:#F4F2EE;color:#1F1E1C;border-color:#F4F2EE}
   .links{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
-  footer{border-top:1.5px solid var(--line);padding:18px 0 40px;display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+  footer{border-top:1px solid rgba(255,255,255,.12);padding:20px 0 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#8E8880}
 
   /* CASE STUDY MODAL */
   .modal{position:fixed;inset:0;background:rgba(20,20,20,.7);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;z-index:100;overflow-y:auto;padding:48px 20px}
@@ -239,8 +245,8 @@
   <section id="portfolio">
     <div class="wrap">
       <div class="sec-head">
-        <div><span class="label">Selected Works · 2026</span><h2>Case Studies</h2></div>
-        <p style="max-width:380px;color:#4A4743;font-size:15px">실제 브랜드와 함께 진행해 납품한 작업 중, 분야별로 대표작을 하나씩 골랐습니다. 카드를 누르면 과제부터 결과까지 볼 수 있어요.</p>
+        <div><span class="label">Work · 2026</span><h2>Selected Works</h2></div>
+        <p style="max-width:360px;color:#4A4743;font-size:15px">실제 브랜드와 함께한 2026년 작업 중, 분야별 대표작입니다.</p>
       </div>
       <div class="works" id="works"></div>
     </div>
@@ -288,19 +294,21 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
+</main>
+
+<!-- CONTACT + FOOTER -->
+<div class="site-foot">
   <section id="contact">
     <div class="wrap contact">
-      <div><span class="label">Contact</span><h2 style="margin-top:10px">함께 만들 프로젝트가 있다면<br><em>편하게 연락 주세요.</em></h2></div>
+      <div><span class="label">Contact</span><h2 style="margin-top:12px">함께 만들 프로젝트가 있다면<br><em>편하게 연락 주세요.</em></h2></div>
       <div class="links">
-        <a class="btn btn-dark" href="mailto:sjoi3726@naver.com">sjoi3726@naver.com →</a>
-        <a class="btn btn-line" id="blogBtn" href="#" target="_blank" rel="noopener" style="display:none">혜담 블로그 →</a>
+        <a class="btn" href="mailto:sjoi3726@naver.com">sjoi3726@naver.com →</a>
+        <a class="btn" id="blogBtn" href="#" target="_blank" rel="noopener" style="display:none">혜담 블로그 →</a>
       </div>
     </div>
   </section>
-</main>
-
-<div class="wrap"><footer><span>HYEDAM — 감각으로 기획하고, 기술로 구현하는 디자이너</span><span>© 2026 Kim Bohye · Busan, Korea</span></footer></div>
+  <div class="wrap"><footer><span>HYEDAM — 감각으로 기획하고, 기술로 구현하는 디자이너</span><span>© 2026 Kim Bohye · Busan, Korea</span></footer></div>
+</div>
 
 <!-- CASE STUDY MODAL -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -342,7 +350,8 @@ const works = [
      outcome:"두 제품 모두 일정 안에 상세페이지를 납품했고, 썸네일·배너·SNS 콘텐츠까지 같은 톤으로 이어져 출시 프로모션에 함께 쓰였습니다."},
    gallery:[
      {h:"01  부드럽게 떠먹는 두부", p:"쿠팡 입점용 상세페이지 10섹션 · 스튜디오 촬영 · 썸네일 8종"},
-     {detail:{img:"images/work/tofu-detail.jpg", photos:["images/work/tofu-photo.jpg","images/work/tofu-thumb1.jpg"], cap:"화면 안을 스크롤해서 전체 상세페이지를 볼 수 있어요"}},
+     {detail:{img:"images/work/tofu-detail.jpg", photos:["images/work/tofu-photo.jpg","images/work/tofu-photo2.jpg"], cap:"화면 안을 스크롤해서 전체 상세페이지를 볼 수 있어요"}},
+     {cards:[{img:"images/work/tofu-thumb01.jpg"},{img:"images/work/tofu-thumb02.jpg"},{img:"images/work/tofu-thumb03.jpg"},{img:"images/work/tofu-thumb04.jpg"}], cols:4, cap:"쇼핑몰 썸네일"},
      {h:"02  속이 편한 락토프리 우유", p:"신제품 상세페이지 · 촬영 기획 · 썸네일"},
      {detail:{img:"images/work/lf-detail.jpg", photos:["images/work/lf-photo1.jpg","images/work/lf-photo2.jpg"], cap:"화면 안을 스크롤해서 전체 상세페이지를 볼 수 있어요"}},
      {cards:[{img:"images/work/lf-thumb01.jpg"},{img:"images/work/lf-thumb02.jpg"},{img:"images/work/lf-thumb03.jpg"},{img:"images/work/lf-thumb04.jpg"}], cols:4, cap:"쇼핑몰 썸네일"}
@@ -379,21 +388,27 @@ const works = [
      approach:["브랜드별 고정 템플릿과 톤 가이드 운영","정보성 콘텐츠는 여러 출처로 확인 후 제작","검색 노출을 위한 SEO 구조에 AI 검색(AEO) 구조를 더해 원고 작성","AI 이미지를 쓸 때는 고지 문구를 함께 표기"],
      outcome:"매달 정해진 일정에 맞춰 4개 브랜드 콘텐츠를 꾸준히 발행하고, 월간 운영 보고서로 성과를 공유하고 있습니다."},
    gallery:[
-     {p:"브랜드별 카드뉴스 표지"},
-     {cards:[{img:"images/work/card-milk.jpg",cap:"식품 · 지역 축제 정보"},{img:"images/work/card-milk2.jpg",cap:"식품 · 신제품 출시"},{img:"images/work/card-lesommet.jpg",cap:"유아 · 육아 정보"},{img:"images/work/card-dental.jpg",cap:"치과 · 진료 정보"},{img:"images/work/card-funeral.jpg",cap:"장례식장 · 조문 정보"}], cols:3}
+     {h:"식품 브랜드", p:"지역 축제 · 신제품 · 시즌 이슈를 브랜드 톤으로"},
+     {cards:[{img:"images/work/sns-milk-1.jpg"},{img:"images/work/sns-milk-2.jpg"},{img:"images/work/sns-milk-3.jpg"},{img:"images/work/sns-milk-4.jpg"},{img:"images/work/sns-milk-5.jpg"},{img:"images/work/sns-milk-6.jpg"},{img:"images/work/sns-milk-7.jpg"},{img:"images/work/sns-milk-8.jpg"}], cols:4},
+     {h:"유아 · 생활용품 브랜드", p:"엄마들이 저장해 두는 육아 정보"},
+     {cards:[{img:"images/work/sns-lesommet-1.jpg"},{img:"images/work/sns-lesommet-3.jpg"},{img:"images/work/card-lesommet.jpg"}], cols:3},
+     {h:"치과", p:"어려운 진료 정보를 쉽고 신뢰감 있게"},
+     {cards:[{img:"images/work/sns-dental-1.jpg"},{img:"images/work/sns-dental-2.jpg"},{img:"images/work/sns-dental-3.jpg"},{img:"images/work/sns-dental-4.jpg"}], cols:4},
+     {h:"장례식장", p:"차분하고 정확한 조문 · 장례 정보"},
+     {cards:[{img:"images/work/sns-funeral-1.jpg"},{img:"images/work/sns-funeral-2.jpg"},{img:"images/work/sns-funeral-3.jpg"},{img:"images/work/sns-funeral-4.jpg"}], cols:4}
    ]},
 
   {cat:"Motion & Video", year:"2026", title:"블록 완구 브랜드 메타 광고 시리즈",
    thumb:"images/work/thumb-video.jpg",
    summary:"실제 제품 사진에 AI 연출을 더해, 매달 새로운 세계관의 세로형 광고 영상을 만들었습니다.",
    chips:["광고 기획","콘티","AI 영상 생성","편집"],
-   lead:"국내 블록 완구 브랜드의 인스타그램·페이스북 광고 영상을 매달 한 편씩 기획하고 제작했습니다.",
-   overview:[["Client","블록 완구 브랜드"],["Period","2026.06 – 09 (월 1편)"],["Role","기획안 · 콘티 · AI 영상 생성 · 편집"],["Tool","Higgsfield · Kling · Seedance · Premiere Pro"]],
+   lead:"국내 블록 완구 브랜드의 인스타그램·페이스북 광고 영상을 기획하고 제작했습니다.",
+   overview:[["Client","블록 완구 브랜드"],["Period","2026"],["Role","기획안 · 콘티 · AI 영상 생성 · 편집"],["Tool","Higgsfield · Kling · Seedance · Premiere Pro"]],
    story:{
      challenge:"실사 촬영 예산 없이도 제품 라인마다 다른 분위기의 광고를 매달 만들어야 했고, 실제 제품과 다르게 보이면 안 됐습니다.",
      approach:["매달 기획 방향 3안을 제안하고 확정안으로 세부 콘티 작성","실제 제품 촬영 이미지를 기준으로 AI 이미지·영상 생성","‘국내 블록 브랜드’라는 강점을 살려 궁궐 등 한국적인 장면 연출","AI 연출이 포함됐다는 안내 문구를 영상에 표기"],
      outcome:"전통 · 밀리터리 · 유아 라인까지 서로 다른 세계관의 광고를 매달 집행용으로 납품했습니다."},
-   gallery:[{p:"9:16 세로형 광고 영상 — 눌러서 재생"},{videos:[{src:"videos/ai-brand-ad.mp4",poster:"images/ai-brand-ad.jpg",cap:"6월 · 전통 라인"},{src:"videos/video-13-oxford-meta-ad2.mp4",poster:"images/video-13-oxford-meta-ad2.jpg",cap:"7월 · 밀리터리 라인"},{src:"videos/ai-bebe-ad.mp4",poster:"images/ai-bebe-ad.jpg",cap:"8월 · 유아 라인"}]}]},
+   gallery:[{p:"9:16 세로형 광고 영상 — 눌러서 재생"},{videos:[{src:"videos/ai-brand-ad.mp4",poster:"images/ai-brand-ad.jpg",cap:"전통 라인"},{src:"videos/video-13-oxford-meta-ad2.mp4",poster:"images/video-13-oxford-meta-ad2.jpg",cap:"밀리터리 라인"},{src:"videos/ai-bebe-ad.mp4",poster:"images/ai-bebe-ad.jpg",cap:"유아 라인"}]}]},
 
   {cat:"Print", year:"2026", title:"식품 브랜드 행사 현수막 · X배너",
    thumb:"images/work/thumb-print.jpg",
@@ -409,7 +424,7 @@ const works = [
 ];
 
 /* ============================================================ */
-const V="20261201-4";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const V="20261201-6";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
 const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
@@ -423,7 +438,7 @@ wrapEl.innerHTML=works.map((w,i)=>`
   </button>`).join("") + `
   <div class="work-cta">
     <span class="label">Next Project</span>
-    <h3>다음 케이스 스터디는<br>함께 만들 작업이면 좋겠어요.</h3>
+    <h3>다음 작업은<br>함께 만들 작업이면 좋겠어요.</h3>
     <p>상세페이지 · 배너 · SNS · 영상까지, 기획부터 납품까지 한 번에 맡길 수 있어요.</p>
     <a href="#contact" class="btn btn-dark" style="align-self:flex-start">프로젝트 문의하기 →</a>
   </div>`;
