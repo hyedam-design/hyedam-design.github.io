@@ -30,7 +30,7 @@
 
   /* HERO (magazine cover) — 사진이 화면 전체에 은은하게 */
   .cover{position:relative;min-height:100vh;padding:28px 0 60px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg") center 40%/cover no-repeat}
+  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg?v=20261201-2") center 40%/cover no-repeat}
   .cover::after{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(90deg,rgba(244,242,238,.93) 0%,rgba(244,242,238,.82) 45%,rgba(244,242,238,.55) 100%)}
   .cover .wrap{width:100%;flex:1;display:flex;flex-direction:column}
@@ -348,11 +348,13 @@ const works = [
 ];
 
 /* ============================================================ */
+const V="20261201-2";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
 wrapEl.innerHTML=works.map((w,i)=>`
   <button class="work" data-i="${i}" id="work-${i+1}" aria-label="${w.title} 자세히 보기">
-    <div class="thumb"><img src="${w.thumb}" alt="${w.title} 대표 이미지" loading="lazy"><span class="view">자세히 보기 →</span></div>
+    <div class="thumb"><img src="${v(w.thumb)}" alt="${w.title} 대표 이미지" loading="lazy"><span class="view">자세히 보기 →</span></div>
     <div class="w-meta"><span class="no">${pad(i+1)}</span><span class="cat">${w.cat}</span><span class="yr">${w.year}</span></div>
     <h3>${w.title}</h3>
     <p>${w.summary}</p>
@@ -368,7 +370,7 @@ wrapEl.innerHTML=works.map((w,i)=>`
 const modal=document.getElementById("modal"); let lastFocus=null;
 function openCase(i){
   const w=works[i];
-  document.getElementById("mHero").innerHTML=`<img src="${w.thumb}" alt="">`;
+  document.getElementById("mHero").innerHTML=`<img src="${v(w.thumb)}" alt="">`;
   document.getElementById("mMeta").innerHTML=`<span class="no">${pad(i+1)}</span><span class="cat">${w.cat}</span><span class="yr">${w.year}</span>`;
   document.getElementById("mTitle").textContent=w.title;
   document.getElementById("mLead").textContent=w.lead;
@@ -379,9 +381,9 @@ function openCase(i){
     <div><h4><i>2</i>APPROACH · 과정</h4><ul>${s.approach.map(a=>`<li>${a}</li>`).join("")}</ul></div>
     <div><h4><i>3</i>OUTCOME · 결과</h4><p>${s.outcome}</p></div>`;
   const g=w.gallery.map(x=>{
-    if(x.pair) return `<div class="vids">${x.pair.map(v=>`<figure><img src="${v.img}" alt="${v.cap}" loading="lazy"><figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`;
-    if(x.videos) return `<div class="vids">${x.videos.map(v=>`<figure><video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video><figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`;
-    return `<figure><img src="${x.img}" alt="${x.cap}" loading="lazy"><figcaption>${x.cap}</figcaption></figure>`;
+    if(x.pair) return `<div class="vids">${x.pair.map(v=>`<figure><img src="${v.img+'?v='+V}" alt="${v.cap}" loading="lazy"><figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`;
+    if(x.videos) return `<div class="vids">${x.videos.map(v=>`<figure><video src="${v.src}" poster="${v.poster+'?v='+V}" controls playsinline preload="none"></video><figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`;
+    return `<figure><img src="${v(x.img)}" alt="${x.cap}" loading="lazy"><figcaption>${x.cap}</figcaption></figure>`;
   }).join("");
   const gal=document.getElementById("mGallery");
   gal.innerHTML=g; gal.style.gridTemplateColumns=w.grid?"repeat(auto-fill,minmax(260px,1fr))":"";
