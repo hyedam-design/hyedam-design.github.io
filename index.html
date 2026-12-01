@@ -34,7 +34,7 @@
 
   /* HERO (magazine cover) — 사진이 화면 전체에 은은하게 */
   .cover{position:relative;min-height:100vh;padding:28px 0 60px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
-  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg?v=20261201-2") center 40%/cover no-repeat}
+  .cover::before{content:"";position:absolute;inset:0;z-index:-2;background:url("images/hero-bg.jpg?v=20261201-3") center 40%/cover no-repeat}
   .cover::after{content:"";position:absolute;inset:0;z-index:-1;
     background:linear-gradient(90deg,rgba(244,242,238,.93) 0%,rgba(244,242,238,.82) 45%,rgba(244,242,238,.55) 100%)}
   .cover .wrap{width:100%;flex:1;display:flex;flex-direction:column}
@@ -123,12 +123,47 @@
   .case-story h4 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
   .case-story p,.case-story li{font-size:15px;color:#3A3834;line-height:1.75}
   .case-story ul{padding-left:18px}
-  .gallery{padding:24px 56px 56px;display:grid;gap:24px}
+  .gallery{padding:16px 56px 64px;display:flex;flex-direction:column;gap:28px}
   .gallery figure{margin:0}
-  .gallery img{width:100%;height:auto;border-radius:6px;background:#E9E6E0}
-  .gallery figcaption{font-size:13px;color:var(--sub);margin-top:8px}
-  .gallery .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .gallery video{width:100%;border-radius:8px;background:#111;display:block}
+  .gallery figcaption{font-size:13px;color:var(--sub);margin-top:10px;text-align:center}
+  .gallery img{display:block;width:100%;height:auto}
+  .g-head{border-top:1.5px solid var(--line);padding-top:26px;margin-top:14px}
+  .g-head h5{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .g-head p,.g-note{font-size:14px;color:var(--sub);margin-top:4px}
+  .g-note.center{text-align:center;margin-top:-12px}
+  /* 브라우저 프레임 */
+  .browser{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(40,30,20,.35),0 0 0 1px rgba(0,0,0,.05)}
+  .browser .bar{height:26px;background:#EDEBE7;display:flex;align-items:center;gap:6px;padding:0 12px}
+  .browser .bar i{width:9px;height:9px;border-radius:50%;background:#D3CFC8}
+  .g-browsers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+  .g-browsers.lead figure:first-child{grid-column:1/-1}
+  .g-browsers.one{grid-template-columns:1fr}
+  /* 카드 그리드 */
+  .g-cards{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:22px}
+  .g-cards img{border-radius:10px;box-shadow:0 16px 34px -18px rgba(40,30,20,.4),0 0 0 1px rgba(0,0,0,.04)}
+  /* 휴대폰 프레임 */
+  .phone{background:#1A1A1A;border-radius:36px;padding:10px;box-shadow:0 24px 50px -22px rgba(0,0,0,.45);margin:0 auto}
+  .phone .screen{border-radius:26px;overflow-y:auto;height:640px;background:#fff;scrollbar-width:thin}
+  .phone.vid video{display:block;width:100%;border-radius:26px;background:#000}
+  .g-detail{display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:start}
+  .g-detail .phone{width:340px}
+  .g-detail .photos{display:grid;gap:20px}
+  .g-detail .photos img{border-radius:10px}
+  /* 비포·애프터 슬라이더 */
+  .g-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+  .cmp{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 16px 34px -18px rgba(40,30,20,.45);user-select:none}
+  .cmp img.after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 var(--pos))}
+  .cmp .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+  .cmp .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);font-size:16px;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .cmp .tag-b,.cmp .tag-a{position:absolute;top:12px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;pointer-events:none}
+  .cmp .tag-b{left:12px;background:rgba(26,26,26,.75);color:#fff}
+  .cmp .tag-a{right:12px;background:var(--pink);color:#fff}
+  /* 인쇄물 */
+  .g-split{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+  .g-split img{border-radius:8px;box-shadow:0 16px 34px -18px rgba(40,30,20,.4),0 0 0 1px rgba(0,0,0,.04)}
+  .g-split .wide{display:grid;gap:22px}
+  .gallery .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .close{position:fixed;top:18px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;z-index:101;box-shadow:0 4px 16px rgba(0,0,0,.2)}
   .close:focus-visible{outline:3px solid var(--blue)}
 
@@ -148,8 +183,13 @@
     .nav ul{gap:16px;font-size:13px}
     .mast span:last-child{display:none}
     .works{grid-template-columns:1fr}
-    .gallery{padding:16px 20px 36px}
-    .gallery .vids{grid-template-columns:1fr 1fr}
+    .gallery{padding:12px 20px 40px}
+    .gallery .vids,.g-compare{grid-template-columns:1fr 1fr}
+    .g-browsers{grid-template-columns:1fr}
+    .g-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g-detail,.g-split{grid-template-columns:1fr}
+    .g-detail .phone{width:min(320px,100%)}
+    .g-split .tall{max-width:260px;margin:0 auto}
     .work-cta{aspect-ratio:auto}
     section{padding:70px 0}
     .links{align-items:flex-start}
@@ -290,17 +330,23 @@ const BLOG_URL = "";   // 혜담 블로그 주소를 넣으면 Contact에 버튼
    story    : 과제 / 과정 / 결과
    gallery  : 상세 이미지·영상 [{img, cap} 또는 {videos:[...]}] */
 const works = [
-  {cat:"Detail Page", year:"2026", title:"떠먹는 두부, 쿠팡 입점 상세페이지",
+  {cat:"Detail Page", year:"2026", title:"식품 신제품 상세페이지 · 두부 / 락토프리 우유",
    thumb:"images/work/thumb-detail.jpg",
-   summary:"촉박한 입점 일정에 맞춰 긴급본을 먼저 내고, 직접 촬영한 사진으로 10섹션 풀버전을 완성했습니다.",
-   chips:["상세페이지 기획","촬영 디렉팅","디자인","AI 연출 이미지"],
-   lead:"식품 브랜드의 신제품 ‘부드럽게 떠먹는 두부’를 쿠팡에 입점시키기 위한 상세페이지입니다. 촬영 기획부터 썸네일·배너까지 한 흐름으로 맡았습니다.",
-   overview:[["Client","식품 브랜드 (유제품·두부)"],["Period","2026.09 – 10"],["Role","기획 · 촬영 디렉팅 · 디자인"],["Deliverables","상세페이지 10섹션 · 썸네일 8종 · 배너 2종"]],
+   summary:"신제품 두 종의 쿠팡·스마트스토어 상세페이지를 촬영 기획부터 썸네일까지 한 흐름으로 만들었습니다.",
+   chips:["상세페이지 기획","촬영 디렉팅","디자인","썸네일"],
+   lead:"식품 브랜드의 신제품 ‘부드럽게 떠먹는 두부’와 ‘속이 편한 락토프리우유’ 상세페이지입니다. 기획서와 촬영기획안을 먼저 정리하고, 직접 기획한 촬영 컷으로 상세페이지를 완성했습니다.",
+   overview:[["Client","식품 브랜드 (유제품·두부)"],["Period","2026.09 – 11"],["Role","상세페이지 기획 · 촬영 기획 · 디자인"],["Deliverables","상세페이지 2종 · 썸네일 · 배너"]],
    story:{
-     challenge:"입점 등록 일정이 촬영 일정보다 빨라, 제품 사진 없이 먼저 상세페이지를 올려야 했습니다. 또 ‘상온 보관’보다 ‘떠먹는 · 맛있는 · 영양 좋은 두부’라는 메시지를 앞에 세워야 했습니다.",
-     approach:["업체 제공 이미지와 AI 연출 이미지로 5섹션 긴급본을 먼저 납품","스튜디오 촬영을 기획하고 셀렉해 실제 제품 컷 확보","피드백에 맞춰 메시지 순서를 ‘떠먹는 → 맛 → 영양’으로 재정리"],
-     outcome:"일정 안에 입점을 마치고, 촬영 후 10섹션 풀버전으로 교체했습니다. 같은 비주얼 톤으로 썸네일 8종과 배너 2종까지 이어서 제작했습니다."},
-   gallery:[{img:"images/work/tofu-photo.jpg",cap:"스튜디오 촬영 셀렉 컷"},{img:"images/work/tofu-detail.jpg",cap:"최종 상세페이지 (풀버전)"},{img:"images/work/tofu-thumb1.jpg",cap:"쿠팡 대표 썸네일"}]},
+     challenge:"두부는 입점 등록 일정이 촬영보다 빨라 사진 없이 먼저 상세페이지를 올려야 했고, ‘상온 보관’보다 ‘떠먹는 · 맛있는 · 영양 좋은 두부’를 앞세워야 했습니다. 락토프리 우유는 ‘유당 부담 없이 속이 편하다’는 장점을 한눈에 전달해야 했습니다.",
+     approach:["두부: 업체 제공 이미지와 AI 연출 이미지로 5섹션 긴급본을 먼저 납품한 뒤, 스튜디오 촬영 컷으로 10섹션 풀버전 교체","피드백에 맞춰 메시지 순서를 ‘떠먹는 → 맛 → 영양’으로 재정리","락토프리: 촬영기획안을 직접 작성하고, 블루 톤 연출로 ‘깨끗하고 편안한’ 인상을 통일","같은 비주얼 톤으로 썸네일과 메인배너까지 이어서 제작"],
+     outcome:"두 제품 모두 일정 안에 상세페이지를 납품했고, 썸네일·배너·SNS 콘텐츠까지 같은 톤으로 이어져 출시 프로모션에 함께 쓰였습니다."},
+   gallery:[
+     {h:"01  부드럽게 떠먹는 두부", p:"쿠팡 입점용 상세페이지 10섹션 · 스튜디오 촬영 · 썸네일 8종"},
+     {detail:{img:"images/work/tofu-detail.jpg", photos:["images/work/tofu-photo.jpg","images/work/tofu-thumb1.jpg"], cap:"화면 안을 스크롤해서 전체 상세페이지를 볼 수 있어요"}},
+     {h:"02  속이 편한 락토프리 우유", p:"신제품 상세페이지 · 촬영 기획 · 썸네일"},
+     {detail:{img:"images/work/lf-detail.jpg", photos:["images/work/lf-photo1.jpg","images/work/lf-photo2.jpg"], cap:"화면 안을 스크롤해서 전체 상세페이지를 볼 수 있어요"}},
+     {cards:[{img:"images/work/lf-thumb01.jpg"},{img:"images/work/lf-thumb02.jpg"},{img:"images/work/lf-thumb03.jpg"},{img:"images/work/lf-thumb04.jpg"}], cols:4, cap:"쇼핑몰 썸네일"}
+   ]},
 
   {cat:"Brand Banner", year:"2026", title:"스마트스토어 메인배너 리뉴얼 · 프로모션 배너",
    thumb:"images/work/thumb-banner.jpg",
@@ -312,7 +358,15 @@ const works = [
      challenge:"유아 브랜드는 배너마다 배경과 톤이 달라 매장 전체가 산만했고, 대표님은 ‘완전히 새로운 프리미엄 느낌’을 원했습니다. 식품 브랜드는 신제품·시즌 행사가 이어져 같은 메시지를 여러 채널 규격으로 빠르게 만들어야 했습니다.",
      approach:["유아 브랜드: 배경을 깔끔한 컷으로 통일하고, 제품별 대표 컬러를 카피 색으로 써서 구분감 유지","AI 배경 합성 시안을 여러 안 만들어 비교한 뒤 결정","식품 브랜드: 한 번 잡은 키 비주얼을 PC 1920×400 · MO 750×600 · 톡톡 · 인스타 규격으로 한 번에 확장","신제품은 제품 컷 중심, 할인 행사는 혜택이 먼저 읽히도록 정보 순서를 다르게 설계"],
      outcome:"리뉴얼 배너 7종을 비포·애프터와 함께 보고해 납품했고, 프로모션 배너는 행사 일정에 맞춰 채널별 세트로 계속 제작하고 있습니다."},
-   gallery:[{img:"images/work/banner-01.jpg",cap:"유아 브랜드 · 리뉴얼 대표 배너 (PC)"},{img:"images/work/banner-05.jpg",cap:"유아 브랜드 · 캡슐세제 배너 (PC)"},{img:"images/work/banner-mo.jpg",cap:"유아 브랜드 · 모바일 비포 · 애프터"},{img:"images/work/bm-tofu-pc.jpg",cap:"식품 브랜드 · 신제품 두부 메인배너 (PC)"},{img:"images/work/bm-lactofree-pc.jpg",cap:"식품 브랜드 · 락토프리 우유 메인배너 (PC)"},{img:"images/work/bm-sale-pc.jpg",cap:"식품 브랜드 · 겨울 세일 메인배너 (PC)"},{pair:[{img:"images/work/bm-tofu-mo.jpg",cap:"신제품 두부 (MO)"},{img:"images/work/bm-lactofree-mo.jpg",cap:"락토프리 우유 (MO)"},{img:"images/work/bm-sale-mo.jpg",cap:"겨울 세일 (MO)"}]},{img:"images/work/banner-beforeafter.jpg",cap:"유아 브랜드 · PC 비포 · 애프터"}]},
+   gallery:[
+     {h:"01  유아 브랜드 · 메인배너 리뉴얼", p:"모바일 배너 비포 · 애프터 — 가운데 손잡이를 좌우로 움직여 비교해 보세요"},
+     {compare:[{before:"images/work/ba-02-before.jpg",after:"images/work/ba-02-after.jpg",cap:"신생아 기저귀"},{before:"images/work/ba-03-before.jpg",after:"images/work/ba-03-after.jpg",cap:"기저귀"},{before:"images/work/ba-04-before.jpg",after:"images/work/ba-04-after.jpg",cap:"주방세제"},{before:"images/work/ba-05-before.jpg",after:"images/work/ba-05-after.jpg",cap:"캡슐세제"},{before:"images/work/ba-06-before.jpg",after:"images/work/ba-06-after.jpg",cap:"로션"},{before:"images/work/ba-07-before.jpg",after:"images/work/ba-07-after.jpg",cap:"핸드워시 · 리필"}]},
+     {p:"리뉴얼 PC 배너 7종 (1920×860)"},
+     {browsers:[{img:"images/work/banner-01.jpg",cap:"브랜드 스토리"},{img:"images/work/banner-02.jpg",cap:"신생아 기저귀"},{img:"images/work/banner-03.jpg",cap:"기저귀"},{img:"images/work/banner-04.jpg",cap:"주방세제"},{img:"images/work/banner-05.jpg",cap:"캡슐세제"},{img:"images/work/banner-06.jpg",cap:"로션"},{img:"images/work/banner-07.jpg",cap:"핸드워시 · 리필"}], lead:true},
+     {h:"02  식품 브랜드 · 프로모션 배너", p:"한 가지 키 비주얼을 PC · 모바일 규격으로 확장"},
+     {browsers:[{img:"images/work/bm-tofu-pc.jpg",cap:"신제품 두부 (PC)"},{img:"images/work/bm-lactofree-pc.jpg",cap:"락토프리 우유 (PC)"},{img:"images/work/bm-sale-pc.jpg",cap:"겨울 세일 (PC)"}], one:true},
+     {cards:[{img:"images/work/bm-tofu-mo.jpg",cap:"신제품 두부 (MO)"},{img:"images/work/bm-lactofree-mo.jpg",cap:"락토프리 우유 (MO)"},{img:"images/work/bm-sale-mo.jpg",cap:"겨울 세일 (MO)"}], cols:3}
+   ]},
 
   {cat:"SNS Content", year:"2026", title:"4개 브랜드 SNS 카드뉴스 운영",
    thumb:"images/work/thumb-sns.jpg",
@@ -324,7 +378,10 @@ const works = [
      challenge:"브랜드의 성격이 너무 달라, 한 사람이 만들어도 브랜드마다 완전히 다른 목소리로 보여야 했습니다. 의료·장례 정보는 특히 정확해야 했습니다.",
      approach:["브랜드별 고정 템플릿과 톤 가이드 운영","정보성 콘텐츠는 여러 출처로 확인 후 제작","검색 노출을 위한 SEO 구조에 AI 검색(AEO) 구조를 더해 원고 작성","AI 이미지를 쓸 때는 고지 문구를 함께 표기"],
      outcome:"매달 정해진 일정에 맞춰 4개 브랜드 콘텐츠를 꾸준히 발행하고, 월간 운영 보고서로 성과를 공유하고 있습니다."},
-   gallery:[{img:"images/work/card-milk.jpg",cap:"식품 브랜드 · 지역 축제 정보"},{img:"images/work/card-milk2.jpg",cap:"식품 브랜드 · 신제품 출시"},{img:"images/work/card-lesommet.jpg",cap:"유아 브랜드 · 육아 정보"},{img:"images/work/card-dental.jpg",cap:"치과 · 진료 정보"},{img:"images/work/card-funeral.jpg",cap:"장례식장 · 조문 정보"}], grid:true},
+   gallery:[
+     {p:"브랜드별 카드뉴스 표지"},
+     {cards:[{img:"images/work/card-milk.jpg",cap:"식품 · 지역 축제 정보"},{img:"images/work/card-milk2.jpg",cap:"식품 · 신제품 출시"},{img:"images/work/card-lesommet.jpg",cap:"유아 · 육아 정보"},{img:"images/work/card-dental.jpg",cap:"치과 · 진료 정보"},{img:"images/work/card-funeral.jpg",cap:"장례식장 · 조문 정보"}], cols:3}
+   ]},
 
   {cat:"Motion & Video", year:"2026", title:"블록 완구 브랜드 메타 광고 시리즈",
    thumb:"images/work/thumb-video.jpg",
@@ -336,7 +393,7 @@ const works = [
      challenge:"실사 촬영 예산 없이도 제품 라인마다 다른 분위기의 광고를 매달 만들어야 했고, 실제 제품과 다르게 보이면 안 됐습니다.",
      approach:["매달 기획 방향 3안을 제안하고 확정안으로 세부 콘티 작성","실제 제품 촬영 이미지를 기준으로 AI 이미지·영상 생성","‘국내 블록 브랜드’라는 강점을 살려 궁궐 등 한국적인 장면 연출","AI 연출이 포함됐다는 안내 문구를 영상에 표기"],
      outcome:"전통 · 밀리터리 · 유아 라인까지 서로 다른 세계관의 광고를 매달 집행용으로 납품했습니다."},
-   gallery:[{videos:[{src:"videos/ai-brand-ad.mp4",poster:"images/ai-brand-ad.jpg",cap:"6월 · 전통 라인"},{src:"videos/video-13-oxford-meta-ad2.mp4",poster:"images/video-13-oxford-meta-ad2.jpg",cap:"7월 · 밀리터리 라인"},{src:"videos/ai-bebe-ad.mp4",poster:"images/ai-bebe-ad.jpg",cap:"8월 · 유아 라인"}]}]},
+   gallery:[{p:"9:16 세로형 광고 영상 — 눌러서 재생"},{videos:[{src:"videos/ai-brand-ad.mp4",poster:"images/ai-brand-ad.jpg",cap:"6월 · 전통 라인"},{src:"videos/video-13-oxford-meta-ad2.mp4",poster:"images/video-13-oxford-meta-ad2.jpg",cap:"7월 · 밀리터리 라인"},{src:"videos/ai-bebe-ad.mp4",poster:"images/ai-bebe-ad.jpg",cap:"8월 · 유아 라인"}]}]},
 
   {cat:"Print", year:"2026", title:"식품 브랜드 행사 현수막 · X배너",
    thumb:"images/work/thumb-print.jpg",
@@ -348,11 +405,11 @@ const works = [
      challenge:"야외 행사장과 매장에서 지나가며 보는 매체라, 몇 초 안에 브랜드와 핵심 메시지가 읽혀야 했습니다.",
      approach:["멀리서도 읽히는 큰 타이포와 단순한 정보 구조","브랜드 로고 색과 위치는 기존 규정대로 유지","X배너는 제품 → 특징 → 레시피 순서로 시선 흐름 설계","실제 인쇄 사이즈에 맞춘 출력 데이터까지 정리"],
      outcome:"행사 일정에 맞춰 현수막 4종을 출력용으로 납품했고, X배너는 상세페이지와 같은 톤으로 이어지게 만들었습니다."},
-   gallery:[{img:"images/work/print-xbanner.jpg",cap:"매장용 X배너"},{img:"images/work/print-banner2.jpg",cap:"페스티벌 현수막"},{img:"images/work/print-banner4.jpg",cap:"페스티벌 현수막"},{img:"images/work/print-banner1.jpg",cap:"페스티벌 현수막"},{img:"images/work/print-banner3.jpg",cap:"페스티벌 현수막"}]}
+   gallery:[{split:{tall:{img:"images/work/print-xbanner.jpg",cap:"매장용 X배너"}, wide:[{img:"images/work/print-banner2.jpg",cap:"페스티벌 현수막 A"},{img:"images/work/print-banner1.jpg",cap:"페스티벌 현수막 B"},{img:"images/work/print-banner4.jpg",cap:"페스티벌 현수막 C"},{img:"images/work/print-banner3.jpg",cap:"페스티벌 현수막 D"}]}}]}
 ];
 
 /* ============================================================ */
-const V="20261201-2";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const V="20261201-3";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
 const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
@@ -384,13 +441,22 @@ function openCase(i){
     <div><h4><i>1</i>CHALLENGE · 과제</h4><p>${s.challenge}</p></div>
     <div><h4><i>2</i>APPROACH · 과정</h4><ul>${s.approach.map(a=>`<li>${a}</li>`).join("")}</ul></div>
     <div><h4><i>3</i>OUTCOME · 결과</h4><p>${s.outcome}</p></div>`;
+  const I=(src,alt="")=>`<img src="${v(src)}" alt="${alt}" loading="lazy">`;
+  const cap=t=>t?`<figcaption>${t}</figcaption>`:"";
   const g=w.gallery.map(x=>{
-    if(x.pair) return `<div class="vids">${x.pair.map(v=>`<figure><img src="${v.img+'?v='+V}" alt="${v.cap}" loading="lazy"><figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`;
-    if(x.videos) return `<div class="vids">${x.videos.map(v=>`<figure><video src="${v.src}" poster="${v.poster+'?v='+V}" controls playsinline preload="none"></video><figcaption>${v.cap}</figcaption></figure>`).join("")}</div>`;
-    return `<figure><img src="${v(x.img)}" alt="${x.cap}" loading="lazy"><figcaption>${x.cap}</figcaption></figure>`;
+    if(x.h) return `<div class="g-head"><h5>${x.h}</h5>${x.p?`<p>${x.p}</p>`:""}</div>`;
+    if(x.p && Object.keys(x).length===1) return `<p class="g-note">${x.p}</p>`;
+    if(x.compare) return `<div class="g-compare">${x.compare.map(c=>`<figure><div class="cmp" style="--pos:50%"><img src="${v(c.before)}" alt="${c.cap} 리뉴얼 전" loading="lazy"><img class="after" src="${v(c.after)}" alt="${c.cap} 리뉴얼 후" loading="lazy"><span class="tag-b">BEFORE</span><span class="tag-a">AFTER</span><i class="handle"></i><input type="range" min="0" max="100" value="50" aria-label="${c.cap} 비포 애프터 비교"></div>${cap(c.cap)}</figure>`).join("")}</div>`;
+    if(x.browsers) return `<div class="g-browsers ${x.lead?"lead":""} ${x.one?"one":""}">${x.browsers.map(b=>`<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div>${I(b.img,b.cap)}</div>${cap(b.cap)}</figure>`).join("")}</div>`;
+    if(x.cards) return `<div class="g-cards" style="--cols:${x.cols||3}">${x.cards.map(c=>`<figure>${I(c.img,c.cap||"")}${cap(c.cap)}</figure>`).join("")}</div>${x.cap?`<p class="g-note center">${x.cap}</p>`:""}`;
+    if(x.detail) return `<div class="g-detail"><figure><div class="phone"><div class="screen">${I(x.detail.img,"상세페이지 전체")}</div></div>${cap(x.detail.cap)}</figure><div class="photos">${x.detail.photos.map(p=>I(p)).join("")}</div></div>`;
+    if(x.split) return `<div class="g-split"><figure class="tall">${I(x.split.tall.img,x.split.tall.cap)}${cap(x.split.tall.cap)}</figure><div class="wide">${x.split.wide.map(b=>`<figure>${I(b.img,b.cap)}${cap(b.cap)}</figure>`).join("")}</div></div>`;
+    if(x.videos) return `<div class="vids">${x.videos.map(vd=>`<figure><div class="phone vid"><video src="${vd.src}" poster="${v(vd.poster)}" controls playsinline preload="none"></video></div>${cap(vd.cap)}</figure>`).join("")}</div>`;
+    return `<figure>${I(x.img,x.cap)}${cap(x.cap)}</figure>`;
   }).join("");
   const gal=document.getElementById("mGallery");
-  gal.innerHTML=g; gal.style.gridTemplateColumns=w.grid?"repeat(auto-fill,minmax(260px,1fr))":"";
+  gal.innerHTML=g;
+  gal.querySelectorAll(".cmp input").forEach(r=>r.addEventListener("input",()=>r.parentElement.style.setProperty("--pos",r.value+"%")));
   lastFocus=document.activeElement;
   modal.classList.add("open"); modal.scrollTop=0; document.body.style.overflow="hidden";
   document.getElementById("close").focus();
