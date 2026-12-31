@@ -184,6 +184,18 @@
   .cmp .tag-b,.cmp .tag-a{position:absolute;top:12px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;pointer-events:none}
   .cmp .tag-b{left:12px;background:rgba(26,26,26,.75);color:#fff}
   .cmp .tag-a{right:12px;background:var(--pink);color:#fff}
+  .cmp input{touch-action:pan-y}
+  .cmp .tag-b,.cmp .tag-a,.cmp .handle{transition:opacity .2s}
+  .cmp.all-b .tag-a,.cmp.all-a .tag-b,.cmp.all-b .handle,.cmp.all-a .handle{opacity:0}
+  /* 비포·애프터 한 번에 보기 버튼 */
+  .cmp-ctrl{display:flex;justify-content:center;position:sticky;top:14px;z-index:5;pointer-events:none}
+  .cmp-ctrl div{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#fff;box-shadow:0 8px 24px -8px rgba(40,30,20,.35),0 0 0 1px var(--soft);pointer-events:auto}
+  .cmp-ctrl button{border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--sub);padding:10px 20px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+  .cmp-ctrl button:hover{color:var(--ink)}
+  .cmp-ctrl button.on{background:var(--ink);color:#fff}
+  .cmp-ctrl button.on[data-pos="0"]{background:var(--pink)}
+  .cmp-ctrl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .cmp-wrap{display:grid;gap:22px}
   /* 인쇄물 */
   .g-split{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
   .g-split img{border-radius:8px;box-shadow:0 16px 34px -18px rgba(40,30,20,.4),0 0 0 1px rgba(0,0,0,.04)}
@@ -483,7 +495,7 @@ const works = [
      approach:["유아 브랜드: 배경을 깔끔한 컷으로 통일하고, 제품별 대표 컬러를 카피 색으로 써서 구분감 유지","AI 배경 합성 시안을 여러 안 만들어 비교한 뒤 결정","식품 브랜드: 한 번 잡은 키 비주얼을 PC 1920×400 · MO 750×600 · 톡톡 · 인스타 규격으로 한 번에 확장","신제품은 제품 컷 중심, 할인 행사는 혜택이 먼저 읽히도록 정보 순서를 다르게 설계"],
      outcome:"리뉴얼 배너 7종을 비포·애프터와 함께 보고해 납품했고, 프로모션 배너는 행사 일정에 맞춰 채널별 세트로 계속 제작하고 있습니다."},
    gallery:[
-     {h:"01  유아 브랜드 · 메인배너 리뉴얼", p:"모바일 배너 비포 · 애프터 — 가운데 손잡이를 좌우로 움직여 비교해 보세요"},
+     {h:"01  유아 브랜드 · 메인배너 리뉴얼", p:"모바일 배너 비포 · 애프터 — 버튼을 누르거나 한 장만 밀어도 6장이 함께 바뀝니다"},
      {compare:[{before:"images/work/ba-02-before.jpg",after:"images/work/ba-02-after.jpg",cap:"신생아 기저귀"},{before:"images/work/ba-03-before.jpg",after:"images/work/ba-03-after.jpg",cap:"기저귀"},{before:"images/work/ba-04-before.jpg",after:"images/work/ba-04-after.jpg",cap:"주방세제"},{before:"images/work/ba-05-before.jpg",after:"images/work/ba-05-after.jpg",cap:"캡슐세제"},{before:"images/work/ba-06-before.jpg",after:"images/work/ba-06-after.jpg",cap:"로션"},{before:"images/work/ba-07-before.jpg",after:"images/work/ba-07-after.jpg",cap:"핸드워시 · 리필"}]},
      {p:"리뉴얼 PC 배너 7종 (1920×860)"},
      {browsers:[{img:"images/work/banner-01.jpg",cap:"브랜드 스토리"},{img:"images/work/banner-02.jpg",cap:"신생아 기저귀"},{img:"images/work/banner-03.jpg",cap:"기저귀"},{img:"images/work/banner-04.jpg",cap:"주방세제"},{img:"images/work/banner-05.jpg",cap:"캡슐세제"},{img:"images/work/banner-06.jpg",cap:"로션"},{img:"images/work/banner-07.jpg",cap:"핸드워시 · 리필"}], lead:true},
@@ -558,7 +570,7 @@ const works = [
 ];
 
 /* ============================================================ */
-const V="20261231-4";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const V="20261231-5";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
 const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
@@ -599,7 +611,7 @@ function openCase(i){
   const g=w.gallery.map(x=>{
     if(x.h) return `<div class="g-head"><h5>${x.h}</h5>${x.p?`<p>${x.p}</p>`:""}</div>`;
     if(x.p && Object.keys(x).length===1) return `<p class="g-note">${x.p}</p>`;
-    if(x.compare) return `<div class="g-compare">${x.compare.map(c=>`<figure><div class="cmp" style="--pos:50%"><img src="${v(c.before)}" alt="${c.cap} 리뉴얼 전" loading="lazy"><img class="after" src="${v(c.after)}" alt="${c.cap} 리뉴얼 후" loading="lazy"><span class="tag-b">BEFORE</span><span class="tag-a">AFTER</span><i class="handle"></i><input type="range" min="0" max="100" value="50" aria-label="${c.cap} 비포 애프터 비교"></div>${cap(c.cap)}</figure>`).join("")}</div>`;
+    if(x.compare) return `<div class="cmp-wrap"><div class="cmp-ctrl"><div role="group" aria-label="비포 애프터 한 번에 보기"><button type="button" data-pos="100">BEFORE</button><button type="button" data-pos="50" class="on">반반</button><button type="button" data-pos="0">AFTER</button></div></div><div class="g-compare">${x.compare.map(c=>`<figure><div class="cmp" style="--pos:50%"><img src="${v(c.before)}" alt="${c.cap} 리뉴얼 전" loading="lazy"><img class="after" src="${v(c.after)}" alt="${c.cap} 리뉴얼 후" loading="lazy"><span class="tag-b">BEFORE</span><span class="tag-a">AFTER</span><i class="handle"></i><input type="range" min="0" max="100" value="50" aria-label="${c.cap} 비포 애프터 비교"></div>${cap(c.cap)}</figure>`).join("")}</div></div>`;
     if(x.browsers) return `<div class="g-browsers ${x.lead?"lead":""} ${x.one?"one":""}">${x.browsers.map(b=>`<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div>${I(b.img,b.cap)}</div>${cap(b.cap)}</figure>`).join("")}</div>`;
     if(x.cards) return `<div class="g-cards" style="--cols:${x.cols||3}">${x.cards.map(c=>`<figure>${I(c.img,c.cap||"")}${cap(c.cap)}</figure>`).join("")}</div>${x.cap?`<p class="g-note center">${x.cap}</p>`:""}`;
     if(x.detail) return `<div class="g-detail"><figure><div class="phone"><div class="screen">${I(x.detail.img,"상세페이지 전체")}</div></div>${cap(x.detail.cap)}</figure><div class="photos">${x.detail.photos.map(p=>I(p)).join("")}</div></div>`;
@@ -612,7 +624,7 @@ function openCase(i){
   }).join("");
   const gal=document.getElementById("mGallery");
   gal.innerHTML=g;
-  gal.querySelectorAll(".cmp input").forEach(r=>r.addEventListener("input",()=>r.parentElement.style.setProperty("--pos",r.value+"%")));
+  gal.querySelectorAll(".cmp-wrap").forEach(syncCompare);
   const n=works.length, pv=(i-1+n)%n, nx=(i+1)%n;
   document.getElementById("mNav").innerHTML=
     `<button data-go="${pv}"><small>← PREV · ${pad(pv+1)}</small><b>${works[pv].title}</b></button>`+
@@ -625,6 +637,47 @@ function openCase(i){
   cur=i;
 }
 let cur=0;
+
+/* 비포·애프터 — 한 장을 밀거나 버튼을 누르면 전부 같이 움직임. 처음 보일 때 한 번 자동으로 보여줌 */
+function syncCompare(wrap){
+  const cmps=[...wrap.querySelectorAll(".cmp")], btns=[...wrap.querySelectorAll(".cmp-ctrl button")];
+  let pos=50, run=0;
+  const set=p=>{
+    pos=p;
+    cmps.forEach(c=>{
+      c.style.setProperty("--pos",p+"%"); c.querySelector("input").value=p;
+      c.classList.toggle("all-b",p>=99); c.classList.toggle("all-a",p<=1);
+    });
+    btns.forEach(b=>{const on=Math.abs(b.dataset.pos-p)<1; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);});
+  };
+  const go=(to,ms=700)=>new Promise(done=>{
+    const id=++run, from=pos, t0=performance.now();
+    if(reduce){set(to); return done(true);}
+    const tick=t=>{
+      if(id!==run||!wrap.isConnected) return done(false);
+      const k=Math.min(Math.max((t-t0)/ms,0),1), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      set(from+(to-from)*e);
+      k<1?requestAnimationFrame(tick):done(true);
+    };
+    requestAnimationFrame(tick);
+  });
+  const hold=ms=>new Promise(d=>{const id=run; setTimeout(()=>d(id===run&&wrap.isConnected),ms);});
+  cmps.forEach(c=>{
+    const r=c.querySelector("input");
+    r.addEventListener("pointerdown",()=>{run++;});
+    r.addEventListener("input",()=>{run++; set(+r.value);});
+  });
+  btns.forEach(b=>b.addEventListener("click",()=>go(+b.dataset.pos)));
+  set(50);
+  if(reduce||!("IntersectionObserver" in window)) return;
+  const io=new IntersectionObserver(async es=>{
+    if(!es.some(e=>e.isIntersecting)) return;
+    io.disconnect();
+    if(run) return;
+    await hold(500) && await go(100,900) && await hold(900) && await go(0,1300);
+  },{threshold:.5});
+  io.observe(cmps[0]);
+}
 document.getElementById("mNav").addEventListener("click",e=>{const b=e.target.closest("[data-go]"); if(b) openCase(+b.dataset.go);});
 
 /* 숫자 올라가는 효과 — "2.3배", "81,138", "+330" 같은 값의 숫자 부분만 */
