@@ -539,24 +539,26 @@ const works = [
      {h:"모션그래픽 습작", p:"브랜드를 정해 기획부터 모션까지 혼자 만든 개인 작업"},
      {wvideos:[{src:"videos/video-08-ohouse-ad.mp4",poster:"images/video-08-ohouse-ad.jpg",cap:"인테리어 앱 UI 모션 광고 (오늘의집 습작)"},{src:"videos/video-03-musinsa-slideshow.mp4",poster:"images/video-03-musinsa-slideshow.jpg",cap:"패션 룩북 슬라이드 영상 (무신사 습작)"}]}]},
 
-  {cat:"Print", year:"2026", title:"식품 브랜드 행사 현수막 · X배너",
+  {cat:"Print", year:"2026", title:"식품 브랜드 제품 카달로그 · 현수막 · X배너",
    thumb:"images/work/thumb-print.jpg",
-   summary:"축제 현장과 매장에서 멀리서도 한눈에 읽히도록, 인쇄 사이즈에 맞춘 현수막과 X배너를 디자인했습니다.",
-   chips:["인쇄물 디자인","현수막","X배너","인쇄 데이터"],
-   lead:"우유·치즈 페스티벌 현장 현수막과, 신제품 두부를 알리는 매장용 X배너를 제작했습니다.",
-   overview:[["Client","식품 브랜드 (유제품·두부)"],["Period","2026.09 · 2026.11"],["Role","디자인 · 인쇄 데이터 작업"],["Deliverables","현수막 · X배너"]],
+   summary:"축제 현장과 매장에서 멀리서도 한눈에 읽히도록, 인쇄 사이즈에 맞춘 현수막과 X배너, 전 제품을 한 장에 담은 A4 카달로그를 디자인했습니다.",
+   chips:["인쇄물 디자인","카달로그","현수막","X배너","인쇄 데이터"],
+   lead:"우유·치즈 페스티벌 현장 현수막과, 신제품 두부를 알리는 매장용 X배너, 제품군별로 정리한 A4 제품 카달로그를 제작했습니다.",
+   overview:[["Client","식품 브랜드 (유제품·두부)"],["Period","2026.08 · 2026.09 · 2026.11"],["Role","디자인 · 인쇄 데이터 작업"],["Deliverables","A4 카달로그 · 현수막 · X배너"]],
    point:"지나가며 3초 안에 읽히게 — 큰 타이포와 단순한 정보 구조로 만들었어요.",
-   stats:[{n:"2종",l:"페스티벌 현수막"},{n:"1종",l:"매장용 X배너"},{n:"실사",l:"출력 데이터까지 작업"}],
+   stats:[{n:"2종",l:"페스티벌 현수막"},{n:"1종",l:"매장용 X배너"},{n:"1장",l:"A4 제품 카달로그"},{n:"실사",l:"출력 데이터까지 작업"}],
    steps:["메시지 정리","레이아웃 · 타이포","브랜드 규정 확인","출력 데이터"],
    story:{
      challenge:"야외 행사장과 매장에서 지나가며 보는 매체라, 몇 초 안에 브랜드와 핵심 메시지가 읽혀야 했습니다.",
-     approach:["멀리서도 읽히는 큰 타이포와 단순한 정보 구조","브랜드 로고 색과 위치는 기존 규정대로 유지","X배너는 제품 → 특징 → 레시피 순서로 시선 흐름 설계","실제 인쇄 사이즈에 맞춘 출력 데이터까지 정리"],
+     approach:["멀리서도 읽히는 큰 타이포와 단순한 정보 구조","브랜드 로고 색과 위치는 기존 규정대로 유지","X배너는 제품 → 특징 → 레시피 순서로 시선 흐름 설계","카달로그는 우유 · 멸균유 · 음료 등 6개 제품군으로 나눠 제품명과 용량을 한눈에 비교","실제 인쇄 사이즈에 맞춘 출력 데이터까지 정리"],
      outcome:"행사 일정에 맞춰 현수막을 출력용으로 납품했고, X배너는 상세페이지와 같은 톤으로 이어지게 만들었습니다."},
-   gallery:[{split:{tall:{img:"images/work/print-xbanner.jpg",cap:"매장용 X배너"}, wide:[{img:"images/work/print-banner4.jpg",cap:"페스티벌 현수막 · 제품 버전"},{img:"images/work/print-banner3.jpg",cap:"페스티벌 현수막 · 스플래시 버전"}]}}]}
+   gallery:[{split:{tall:{img:"images/work/print-xbanner.jpg",cap:"매장용 X배너"}, wide:[{img:"images/work/print-banner4.jpg",cap:"페스티벌 현수막 · 제품 버전"},{img:"images/work/print-banner3.jpg",cap:"페스티벌 현수막 · 스플래시 버전"}]}},
+     {h:"제품 카달로그", p:"6개 제품군을 A4 한 장에 정리 — 담당자 연락처는 가렸습니다"},
+     {img:"images/work/print-catalog.jpg",cap:"A4 제품 카달로그"}]}
 ];
 
 /* ============================================================ */
-const V="20261201-9";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const V="20261231-1";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
 const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
