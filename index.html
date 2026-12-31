@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HYEDAM · 김보혜 디자인 포트폴리오</title>
-<meta name="description" content="감각으로 기획하고, 기술로 구현하는 디자이너 김보혜의 포트폴리오">
+<meta name="description" content="감각에 AI를 더해 브랜드를 완성하는 디자이너 김보혜의 포트폴리오">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="images/icon/favicon-64.png">
@@ -42,6 +42,8 @@
   .cover-rule{border:0;border-top:1.5px solid var(--line)}
   .cover-grid{display:grid;grid-template-columns:1fr auto;gap:56px;margin-top:40px;flex:1;align-items:end}
   .story h1{font-size:clamp(30px,3.8vw,50px);font-weight:800;line-height:1.28;letter-spacing:-.035em;margin:12px 0 18px}
+  .story h1 .ai{color:var(--pink)}
+  .story h1,.story p{word-break:keep-all}
   .story .by{font-size:19px;font-weight:500;margin-bottom:22px}
   .story p{color:#4A4743;font-size:16px;max-width:460px}
   .cta{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
@@ -346,8 +348,8 @@
       <div class="cover-grid">
         <div class="story">
           <span class="label">Cover Story · 김보혜</span>
-          <h1>감각으로 기획하고,<br>기술로 구현하는 디자이너</h1>
-          <p>상세페이지 · 배너 · SNS 콘텐츠 · 영상까지, 브랜드의 이야기를 기획부터 납품까지 한 흐름으로 만듭니다.</p>
+          <h1>감각에 <span class="ai">AI</span>를 더해<br>브랜드를 완성하는 디자이너</h1>
+          <p>상세페이지 · 배너 · SNS 콘텐츠 · 영상까지. 직접 기획하고 디자인하며, 생성형 AI로 표현의 폭을 넓힙니다.</p>
           <div class="cta">
             <a href="#portfolio" class="btn btn-dark">작업 보기 →</a>
             <a href="#contact" class="btn btn-line">연락하기</a>
@@ -380,7 +382,7 @@
       <div class="resume">
         <div class="col">
           <h3 class="label">Experience</h3>
-          <div class="item"><b>프리랜서 디자이너 · 마케터</b><span>2026.09 – 현재 · 부산우유 외 다수 브랜드</span></div>
+          <div class="item"><b>프리랜서 디자이너 · 마케터</b><span>2026 · 부산우유 외 다수 브랜드</span></div>
           <div class="item"><b>애나셀릭(前 셀릭) 디자이너 · 마케터</b><span>2026.05 – 2026.08</span></div>
           <div class="item"><b>부산문화재단 바다도서관 서포터즈</b><span>2025 · 멀티미디어 · 그래픽 크리에이터</span></div>
           <div class="item"><b>디지털 콘텐츠 크리에이터 · 마케터</b><span>2019 – 2025.11 · 프리랜서</span></div>
@@ -484,14 +486,14 @@ const works = [
    thumb:"images/work/thumb-banner.jpg",
    summary:"유아 브랜드의 메인배너 7종을 하나의 톤으로 리뉴얼하고, 식품·완구 브랜드의 신제품·시즌 프로모션 배너를 PC·모바일 세트로 만들었습니다.",
    chips:["배너 디자인","리뉴얼 기획","프로모션 배너","PC · MO · SNS"],
-   lead:"스마트스토어 첫 화면은 브랜드의 얼굴입니다. 브랜드 리뉴얼과 매달 돌아가는 프로모션 배너를 함께 맡았습니다.",
+   lead:"스마트스토어 첫 화면은 브랜드의 얼굴입니다. 브랜드 리뉴얼과 프로모션 배너를 함께 맡았습니다.",
    overview:[["Client","유아 · 식품 · 완구 브랜드"],["Period","2026.06 – 12"],["Role","리뉴얼 기획 · 배너 디자인"],["Deliverables","메인배너 리뉴얼 7종 · 프로모션 배너 세트 (PC · MO · 톡톡 · 인스타)"]],
    point:"제각각이던 배너를 하나의 톤으로 — 같은 키 비주얼을 모든 규격에 맞춰 펼쳤어요.",
    steps:["기존 배너 진단","배경 · 톤 통일","AI 배경 시안 비교","PC · MO 규격 확장"],
    story:{
      challenge:"유아 브랜드는 배너마다 배경과 톤이 달라 매장 전체가 산만했고, 대표님은 ‘완전히 새로운 프리미엄 느낌’을 원했습니다. 식품 브랜드는 신제품·시즌 행사가 이어져 같은 메시지를 여러 채널 규격으로 빠르게 만들어야 했습니다.",
      approach:["유아 브랜드: 배경을 깔끔한 컷으로 통일하고, 제품별 대표 컬러를 카피 색으로 써서 구분감 유지","AI 배경 합성 시안을 여러 안 만들어 비교한 뒤 결정","식품 브랜드: 한 번 잡은 키 비주얼을 PC 1920×400 · MO 750×600 · 톡톡 · 인스타 규격으로 한 번에 확장","신제품은 제품 컷 중심, 할인 행사는 혜택이 먼저 읽히도록 정보 순서를 다르게 설계"],
-     outcome:"리뉴얼 배너 7종을 비포·애프터와 함께 보고해 납품했고, 프로모션 배너는 행사 일정에 맞춰 채널별 세트로 계속 제작하고 있습니다."},
+     outcome:"리뉴얼 배너 7종을 비포·애프터와 함께 보고해 납품했고, 프로모션 배너는 행사 일정에 맞춰 채널별 세트로 제작했습니다."},
    gallery:[
      {h:"01  유아 브랜드 · 메인배너 리뉴얼", p:"모바일 배너 비포 · 애프터 — 버튼을 누르거나 한 장만 밀어도 6장이 함께 바뀝니다"},
      {compare:[{before:"images/work/ba-02-before.jpg",after:"images/work/ba-02-after.jpg",cap:"신생아 기저귀"},{before:"images/work/ba-03-before.jpg",after:"images/work/ba-03-after.jpg",cap:"기저귀"},{before:"images/work/ba-04-before.jpg",after:"images/work/ba-04-after.jpg",cap:"주방세제"},{before:"images/work/ba-05-before.jpg",after:"images/work/ba-05-after.jpg",cap:"캡슐세제"},{before:"images/work/ba-06-before.jpg",after:"images/work/ba-06-after.jpg",cap:"로션"},{before:"images/work/ba-07-before.jpg",after:"images/work/ba-07-after.jpg",cap:"핸드워시 · 리필"}]},
@@ -507,17 +509,17 @@ const works = [
 
   {cat:"SNS Content", year:"2026", title:"4개 브랜드 SNS 카드뉴스 운영",
    thumb:"images/work/thumb-sns.jpg",
-   summary:"식품 · 유아용품 · 치과 · 장례, 성격이 전혀 다른 브랜드의 블로그와 인스타그램을 매달 기획하고 디자인합니다.",
+   summary:"식품 · 유아용품 · 치과 · 장례, 성격이 전혀 다른 브랜드의 블로그와 인스타그램을 기획하고 디자인했습니다.",
    chips:["콘텐츠 기획","카드뉴스 디자인","카피","SEO · AEO"],
-   lead:"브랜드마다 말투와 비주얼 규칙을 따로 세우고, 매달 기획 → 원고 → 디자인 → 업로드까지 직접 운영하고 있습니다.",
-   overview:[["Client","식품 · 유아용품 · 치과 · 장례식장"],["Period","2026.06 – 현재"],["Role","기획 · 원고 · 디자인 · 업로드"],["Channel","네이버 블로그 · 인스타그램"]],
-   point:"브랜드마다 다른 목소리로 — 기획부터 업로드, 월간 보고까지 직접 운영해요.",
+   lead:"브랜드마다 말투와 비주얼 규칙을 따로 세우고, 기획 → 원고 → 디자인 → 업로드까지 직접 진행했습니다.",
+   overview:[["Client","식품 · 유아용품 · 치과 · 장례식장"],["Period","2026.06 – 12"],["Role","기획 · 원고 · 디자인 · 업로드"],["Channel","네이버 블로그 · 인스타그램"]],
+   point:"브랜드마다 다른 목소리로 — 기획부터 업로드, 월간 보고까지 직접 운영했어요.",
    stats:[{n:"2.3배",l:"블로그 월 조회수 (6월 → 7월, 식품 브랜드)"},{n:"81,138",l:"11월 인스타그램 조회수 (식품 브랜드)"},{n:"1,185",l:"수능 응원 이벤트 참여 댓글"},{n:"+330",l:"이벤트 기간 팔로워 증가"}],
    steps:["월간 콘텐츠 기획","원고 · 팩트체크","템플릿 디자인","업로드 · 월간 보고"],
    story:{
      challenge:"브랜드의 성격이 너무 달라, 한 사람이 만들어도 브랜드마다 완전히 다른 목소리로 보여야 했습니다. 의료·장례 정보는 특히 정확해야 했습니다.",
      approach:["브랜드별 고정 템플릿과 톤 가이드 운영","정보성 콘텐츠는 여러 출처로 확인 후 제작","검색 노출을 위한 SEO 구조에 AI 검색(AEO) 구조를 더해 원고 작성","AI 이미지를 쓸 때는 고지 문구를 함께 표기"],
-     outcome:"매달 정해진 일정에 맞춰 4개 브랜드 콘텐츠를 꾸준히 발행하고, 월간 운영 보고서로 성과를 공유하고 있습니다."},
+     outcome:"정해진 일정에 맞춰 4개 브랜드 콘텐츠를 꾸준히 발행하고, 월간 운영 보고서로 성과를 공유했습니다."},
    gallery:[
      {h:"식품 브랜드", p:"지역 축제 · 신제품 · 시즌 이슈를 브랜드 톤으로"},
      {cards:[{img:"images/work/sns-milk-1.jpg"},{img:"images/work/sns-milk-2.jpg"},{img:"images/work/sns-milk-3.jpg"},{img:"images/work/sns-milk-4.jpg"},{img:"images/work/sns-milk-5.jpg"},{img:"images/work/sns-milk-6.jpg"},{img:"images/work/sns-milk-7.jpg"},{img:"images/work/sns-milk-8.jpg"}], cols:4},
@@ -566,7 +568,7 @@ const works = [
 ];
 
 /* ============================================================ */
-const V="20261231-8";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const V="20261231-9";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
 const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
