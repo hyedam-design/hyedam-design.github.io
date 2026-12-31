@@ -570,7 +570,7 @@ const works = [
 ];
 
 /* ============================================================ */
-const V="20261231-5";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
+const V="20261231-6";               // 이미지를 고치면 이 숫자를 바꾸세요 (브라우저에 남은 예전 이미지 무시)
 const v=p=>p+"?v="+V;
 const pad=n=>String(n).padStart(2,"0");
 const wrapEl=document.getElementById("works");
@@ -611,7 +611,7 @@ function openCase(i){
   const g=w.gallery.map(x=>{
     if(x.h) return `<div class="g-head"><h5>${x.h}</h5>${x.p?`<p>${x.p}</p>`:""}</div>`;
     if(x.p && Object.keys(x).length===1) return `<p class="g-note">${x.p}</p>`;
-    if(x.compare) return `<div class="cmp-wrap"><div class="cmp-ctrl"><div role="group" aria-label="비포 애프터 한 번에 보기"><button type="button" data-pos="100">BEFORE</button><button type="button" data-pos="50" class="on">반반</button><button type="button" data-pos="0">AFTER</button></div></div><div class="g-compare">${x.compare.map(c=>`<figure><div class="cmp" style="--pos:50%"><img src="${v(c.before)}" alt="${c.cap} 리뉴얼 전" loading="lazy"><img class="after" src="${v(c.after)}" alt="${c.cap} 리뉴얼 후" loading="lazy"><span class="tag-b">BEFORE</span><span class="tag-a">AFTER</span><i class="handle"></i><input type="range" min="0" max="100" value="50" aria-label="${c.cap} 비포 애프터 비교"></div>${cap(c.cap)}</figure>`).join("")}</div></div>`;
+    if(x.compare) return `<div class="cmp-wrap"><div class="cmp-ctrl"><div role="group" aria-label="비포 애프터 한 번에 보기"><button type="button" data-pos="100" class="on">BEFORE</button><button type="button" data-pos="0">AFTER</button></div></div><div class="g-compare">${x.compare.map(c=>`<figure><div class="cmp" style="--pos:100%"><img src="${v(c.before)}" alt="${c.cap} 리뉴얼 전" loading="lazy"><img class="after" src="${v(c.after)}" alt="${c.cap} 리뉴얼 후" loading="lazy"><span class="tag-b">BEFORE</span><span class="tag-a">AFTER</span><i class="handle"></i><input type="range" min="0" max="100" value="50" aria-label="${c.cap} 비포 애프터 비교"></div>${cap(c.cap)}</figure>`).join("")}</div></div>`;
     if(x.browsers) return `<div class="g-browsers ${x.lead?"lead":""} ${x.one?"one":""}">${x.browsers.map(b=>`<figure><div class="browser"><div class="bar"><i></i><i></i><i></i></div>${I(b.img,b.cap)}</div>${cap(b.cap)}</figure>`).join("")}</div>`;
     if(x.cards) return `<div class="g-cards" style="--cols:${x.cols||3}">${x.cards.map(c=>`<figure>${I(c.img,c.cap||"")}${cap(c.cap)}</figure>`).join("")}</div>${x.cap?`<p class="g-note center">${x.cap}</p>`:""}`;
     if(x.detail) return `<div class="g-detail"><figure><div class="phone"><div class="screen">${I(x.detail.img,"상세페이지 전체")}</div></div>${cap(x.detail.cap)}</figure><div class="photos">${x.detail.photos.map(p=>I(p)).join("")}</div></div>`;
@@ -641,7 +641,7 @@ let cur=0;
 /* 비포·애프터 — 한 장을 밀거나 버튼을 누르면 전부 같이 움직임. 처음 보일 때 한 번 자동으로 보여줌 */
 function syncCompare(wrap){
   const cmps=[...wrap.querySelectorAll(".cmp")], btns=[...wrap.querySelectorAll(".cmp-ctrl button")];
-  let pos=50, run=0;
+  let pos=100, run=0;
   const set=p=>{
     pos=p;
     cmps.forEach(c=>{
@@ -668,13 +668,13 @@ function syncCompare(wrap){
     r.addEventListener("input",()=>{run++; set(+r.value);});
   });
   btns.forEach(b=>b.addEventListener("click",()=>go(+b.dataset.pos)));
-  set(50);
+  set(100);
   if(reduce||!("IntersectionObserver" in window)) return;
   const io=new IntersectionObserver(async es=>{
     if(!es.some(e=>e.isIntersecting)) return;
     io.disconnect();
     if(run) return;
-    await hold(500) && await go(100,900) && await hold(900) && await go(0,1300);
+    await hold(1200) && await go(0,1300);
   },{threshold:.5});
   io.observe(cmps[0]);
 }
